@@ -1,0 +1,38 @@
+---
+title: "AI Run Comparison"
+description: "Let AI explain the differences between runs, not just chart them."
+---
+
+Gatling Enterprise already lets you compare up to 5 runs side by side, across 11 metrics, with an adjustable time window. AI Run Comparison adds a layer on top: instead of reading every graph yourself, you get a written explanation of what actually changed between the runs you selected — and why it likely happened.
+
+## What it does
+
+- Highlights which requests regressed or improved between the reference run and the others
+- Flags whether a change is likely due to your application, your infrastructure, or the test itself (e.g. a different injection profile)
+- Surfaces the metrics most worth your attention first, instead of requiring you to scan all 11
+
+## When to use it
+
+AI Run Comparison is most useful right after a deploy, a config change, or a scaling decision — anywhere you're asking "did this make things better or worse?" and want the answer without digging through request-level tables.
+
+<Note>
+  AI Run Comparison is available on Gatling Enterprise Edition, and builds on the standard [Run Comparison](/reference/stats/trends/run-compare) feature.
+</Note>
+
+## How to access it
+
+1. From a simulation's Run Trends page, click **Compare runs**
+2. Select up to 5 runs
+3. The AI-generated comparison summary appears alongside the standard comparison table and graphs
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="AI Run Summary" href="/ai-for-analysis/ai-run-summary">
+    Get a verdict on a single run.
+  </Card>
+
+  <Card title="AI Trend Analysis" href="/ai-for-analysis/ai-trend-analysis">
+    Understand performance direction over many runs.
+  </Card>
+</CardGroup>

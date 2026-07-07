@@ -1,0 +1,109 @@
+---
+title: "Running Your First Simulation"
+description: "Understand the anatomy of a Gatling simulation, step by step."
+---
+
+Every Gatling simulation has the same four building blocks: a **protocol** configuration, a **scenario**, an **injection profile**, and a call to `setUp` that ties them together. This page walks through `BasicSimulation.java` piece by piece.
+
+## 1. Extend the Simulation class
+
+Every simulation must extend Gatling's `Simulation` class:
+
+```java
+import io.gatling.javaapi.core.*;
+import static io.gatling.javaapi.core.CoreDsl.*;
+import io.gatling.javaapi.http.*;
+import static io.gatling.javaapi.http.HttpDsl.*;
+
+public class BasicSimulation extends Simulation {
+  // ...
+}
+```
+
+<Note>
+  Avoid naming your simulation class with a name starting with `Test` — build tools like Maven Surefire aggressively pick up classes matching that pattern and try to run them directly, which conflicts with Gatling.
+</Note>
+
+## 2. Define the HTTP protocol
+
+```java
+HttpProtocolBuilder httpProtocol = http
+  .baseUrl("https://api-ecomm.gatling.io")
+  .acceptHeader("application/json");
+```
+
+The `baseUrl` and headers you set here apply to every request in the scenario, so you only declare them once. See the full list of options in the [HTTP protocol reference](/reference/script/http/protocol).
+
+## 3. Write the scenario
+
+A scenario describes a user journey — the sequence of actions a virtual user performs:
+
+```java
+ScenarioBuilder scn = scenario("Basic Simulation")
+  .exec(
+    http("Get session")
+      .get("/session")
+  );
+```
+
+This scenario performs a single GET request to retrieve the current user session. Real scenarios chain many steps together — see the [scenario reference](/concepts/scenario) for the full set of available components.
+
+## 4. Define the injection profile
+
+The injection profile controls how many virtual users arrive, and how fast:
+
+```java
+setUp(
+  scn.injectOpen(rampUsers(10).during(10))
+).protocols(httpProtocol);
+```
+
+This ramps up 10 users over 10 seconds. `setUp` must be called exactly once per simulation — it's what registers your scenario and protocol with Gatling's engine. See [injection profiles](/concepts/injection) for open vs. closed workload models and all available ramp-up strategies.
+
+## Putting it together
+
+```java
+import io.gatling.javaapi.core.*;
+import static io.gatling.javaapi.core.CoreDsl.*;
+import io.gatling.javaapi.http.*;
+import static io.gatling.javaapi.http.HttpDsl.*;
+
+public class BasicSimulation extends Simulation {
+
+  HttpProtocolBuilder httpProtocol = http
+    .baseUrl("https://api-ecomm.gatling.io")
+    .acceptHeader("application/json");
+
+  ScenarioBuilder scn = scenario("Basic Simulation")
+    .exec(
+      http("Get session")
+        .get("/session")
+    );
+
+  {
+    setUp(
+      scn.injectOpen(rampUsers(10).during(10))
+    ).protocols(httpProtocol);
+  }
+}
+```
+
+## Run it
+
+```bash
+./mvnw gatling:test
+```
+
+Gatling generates an HTML report in `target/gatling/` once the run finishes.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Explore the full SDK" href="/tutorials/test-as-code/java-jvm/full-sdk-capabilities">
+    Checks, feeders, session variables, and more.
+  </Card>
+
+  <Card title="AI for Scripting" href="/ai-for-scripting/overview">
+    Let an AI assistant help write and refine simulations like this one.
+  </Card>
+</CardGroup>

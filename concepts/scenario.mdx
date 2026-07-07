@@ -1,0 +1,96 @@
+---
+title: "Scenario"
+description: "Define the journey a virtual user takes through your application."
+---
+
+A scenario describes the sequence of actions a virtual user performs — the equivalent of a real user's journey through your application. Scenarios are built by chaining together requests, pauses, loops, conditions, and error handling into a single, readable definition.
+
+```java
+ScenarioBuilder scn = scenario("Browse products")
+  .exec(http("Load Home Page").get("/"))
+  .pause(2)
+  .exec(http("Load Categories Page").get("/category/all"))
+  .pause(2)
+  .exec(http("Load Product Page").get("/product/${path}"));
+```
+
+<Note>
+  You can use any character in a scenario's name except tabulations (`\t`).
+</Note>
+
+## Exec
+
+`exec` attaches a chain, a single request, or a function to the scenario. Any request that will be sent during the simulation — HTTP, WebSocket, JMS, MQTT, gRPC — is wired in through `exec`.
+
+You can also pass a function that receives and returns the `Session`, useful for debugging or setting session attributes:
+
+```java
+.exec(session -> {
+  System.out.println(session); // debugging only
+  return session;
+})
+```
+
+## Pause
+
+Real users read, think, and hesitate before their next action. `pause` reproduces that:
+
+```java
+.pause(2)                  // fixed 2-second pause
+.pause(2, 3)                // random pause between 2 and 3 seconds
+.pause(Duration.ofMillis(200)) // fixed 200ms pause
+```
+
+Gatling also supports `pace`, a pause type that adjusts its wait time based on how long has elapsed since the virtual user last reached that action — useful for targeting a specific iteration rate rather than a fixed think time.
+
+## Loops and conditions
+
+Gatling's DSL supports standard control flow for building realistic, non-linear journeys:
+
+- **Loops** — `repeat`, `during`, `asLongAs`, `forever`
+- **Conditions** — `doIf`, `randomSwitch`, and standard if/switch-style branching based on session data
+
+## Groups
+
+Group related requests together to analyze them as a single unit in your reports:
+
+```java
+.group("Checkout").on(
+  exec(viewCart),
+  exec(applyPromoCode),
+  exec(submitOrder)
+)
+```
+
+<Warning>
+  Group names must not contain commas.
+</Warning>
+
+## Feeders
+
+Use `feed` to inject external data (CSV, JSON, or custom) into each virtual user's session — see [Session](/concepts/session/feeders) for the full feeder reference.
+
+## Scenario-level configuration
+
+You can configure protocols, pause types, and throttling at the scenario level, so different scenarios in the same simulation can behave independently:
+
+```java
+scn.injectOpen(atOnceUsers(5))
+  .protocols(httpProtocol)
+  .throttle(
+    reachRps(100).in(10),
+    holdFor(600)
+  );
+```
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Simulation" href="/concepts/simulation">
+    See how scenarios fit into the overall simulation structure.
+  </Card>
+
+  <Card title="Checks" href="/concepts/checks">
+    Validate responses and extract data from them.
+  </Card>
+</CardGroup>

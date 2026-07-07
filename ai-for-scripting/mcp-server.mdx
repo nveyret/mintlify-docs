@@ -1,0 +1,51 @@
+---
+title: "Gatling MCP Server"
+description: "Connect any MCP-compatible AI assistant to your Gatling Enterprise Edition account."
+---
+
+The Gatling MCP Server bridges AI applications with Gatling Enterprise, letting your AI agent interact with your load testing infrastructure through natural language — no manual lookups, no UI required.
+
+## What it does
+
+Once connected, you can ask your AI assistant about your infrastructure directly, and it reads live data from your real account:
+
+- Teams
+- Packages
+- Simulations
+- Load generator locations
+
+This is the layer that gives Claude Skills the real, correct IDs they need to write a valid configuration — instead of guessing.
+
+## Installation
+
+```bash
+npm i @gatling.io/gatling-mcp-server
+```
+
+Also available as a Docker image:
+
+```bash
+docker pull gatlingcorp/gatling-mcp-server
+```
+
+## Setup
+
+1. Generate a `GATLING_ENTERPRISE_API_TOKEN` from your Gatling Enterprise workspace, with at least read access to the resources you want to query
+2. Add the server to your MCP-compatible client's configuration (Claude Code, Claude Desktop, Cursor, Windsurf, VS Code with Copilot)
+3. Set the `GATLING_ENTERPRISE_API_TOKEN` environment variable for the server process
+
+## Privacy and security
+
+The MCP Server runs **entirely locally**, via stdio. Your API token and account data never leave your machine — all communication happens directly between your machine and your Gatling Enterprise account.
+
+<Note>
+  The MCP Server works with any MCP-compatible client: Claude Code, Claude Desktop, Cursor, Windsurf, and VS Code with Copilot.
+</Note>
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Claude Skills" href="/ai-for-scripting/skills">
+    See how skills use the MCP server to configure and deploy tests.
+  </Card>
+</CardGroup>

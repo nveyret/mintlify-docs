@@ -1,0 +1,46 @@
+---
+title: "Injection"
+description: "Define how virtual users arrive in your simulation — open and closed workload models."
+---
+
+The injection profile controls how virtual users are introduced into your test over time. It's defined with the `injectOpen` and `injectClosed` methods (just `inject` in Scala), each taking a sequence of injection steps processed in order.
+
+```java
+setUp(
+  scn.injectOpen(
+    rampUsers(50).during(30),
+    constantUsersPerSec(10).during(60)
+  )
+).protocols(httpProtocol);
+```
+
+See [Workload models](/testing-concepts/workload-models) to understand when to use an open vs. closed model.
+
+## Progressive ramps
+
+To build capacity tests that progressively increase load across a sequence of ramps and levels, Gatling provides built-in helpers rather than requiring you to chain individual steps manually:
+
+- `incrementUsersPerSec` — for open workload models
+- `incrementConcurrentUsers` — for closed workload models
+
+## Chaining with `andThen`
+
+When chaining `andThen` calls, Gatling starts the new children only once **all** users of the previous children — descendants included — have terminated.
+
+## Distributed tests and `noShard`
+
+By default, Gatling Enterprise Edition distributes your injection profile across all load generators when running a distributed test from multiple nodes. This isn't always desirable — for example, when running an initial single-user scenario to fetch an auth token before the actual test starts. In that case, only one node would run that user, leaving the others without an initialized token.
+
+Use `noShard` to disable load sharding — all nodes will then use the injection and throttling profiles exactly as defined in the `Simulation`.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Simulation" href="/concepts/simulation">
+    See how injection profiles fit into the full simulation structure.
+  </Card>
+
+  <Card title="Workload models" href="/testing-concepts/workload-models">
+    Understand open vs. closed models.
+  </Card>
+</CardGroup>

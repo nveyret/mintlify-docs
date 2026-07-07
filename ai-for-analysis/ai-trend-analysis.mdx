@@ -1,0 +1,37 @@
+---
+title: "AI Trend Analysis"
+description: "Understand whether your application's performance is improving or regressing over time, explained in plain language."
+---
+
+Run Trends gives you up to 10 recent runs plotted across response status, response time, and throughput. AI Trend Analysis reads that same history and tells you, directly, whether your application is trending in the right direction — and what's driving the trend.
+
+## What it does
+
+- Summarizes the trajectory across your recent runs (improving, stable, regressing)
+- Identifies which requests or groups are consistently getting slower or more error-prone
+- Distinguishes a one-off anomaly (a bad run) from a genuine trend worth acting on
+- Gives context useful for CI/CD gating decisions — is this regression consistent enough to block a release?
+
+## Why it matters
+
+A single run rarely tells the full story. Performance regressions often show up gradually — a few milliseconds here, a slightly higher error rate there — and are easy to miss when you're only looking at the latest report. AI Trend Analysis is built to catch that drift before it becomes an incident.
+
+<Note>
+  AI Trend Analysis is available on Gatling Enterprise Edition, and builds on the standard [Run Trends](/reference/stats/trends/run-trends) feature.
+</Note>
+
+## Where to find it
+
+Open a simulation's Run Trends page — the AI-generated trend summary appears above the bar graphs.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="AI Run Summary" href="/ai-for-analysis/ai-run-summary">
+    Get a verdict on a single run.
+  </Card>
+
+  <Card title="AI Run Comparison" href="/ai-for-analysis/ai-run-comparison">
+    Compare specific runs side by side.
+  </Card>
+</CardGroup>

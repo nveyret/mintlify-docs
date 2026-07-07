@@ -1,0 +1,53 @@
+---
+title: "Java SDK — Installation Guide"
+description: "Install Gatling and set up your development environment for the Java SDK."
+---
+
+This guide walks you through setting up Gatling with the Java SDK using Maven. Gatling recommends Java for developers unless you're already experienced with Scala or Kotlin — it's widely taught, requires less CPU to compile, and is easier to configure in Maven and Gradle.
+
+## Prerequisites
+
+- **JDK 11 or newer** installed and on your `PATH`
+- An IDE — Gatling recommends **IntelliJ IDEA Community Edition**
+- **Git**, to clone the Gatling project template
+
+## 1. Clone the Maven demo project
+
+```bash
+git clone https://github.com/gatling/gatling-maven-plugin-demo-java.git
+cd gatling-maven-plugin-demo-java
+```
+
+## 2. Open the project in your IDE
+
+Open the cloned folder as a Maven project. Your IDE should automatically detect the `pom.xml` and download the required dependencies.
+
+## 3. Locate the sample simulation
+
+Navigate to `src/test/java/example/BasicSimulation.java`. This is a working simulation you can run immediately, or use as a starting point.
+
+## 4. Run your first simulation
+
+```bash
+./mvnw gatling:test
+```
+
+On Windows:
+
+```bash
+mvnw.cmd gatling:test
+```
+
+Gatling will run the simulation locally and generate an HTML report in `target/gatling/` when it finishes.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Run your first simulation" href="/tutorials/test-as-code/java-jvm/running-your-first-simulation">
+    Understand what the sample simulation is doing, step by step.
+  </Card>
+
+  <Card title="Explore the full SDK" href="/tutorials/test-as-code/java-jvm/full-sdk-capabilities">
+    Go beyond the basics: checks, feeders, injection profiles, and more.
+  </Card>
+</CardGroup>

@@ -1,0 +1,39 @@
+---
+title: "AI Run Summary"
+description: "Get an instant, plain-English verdict on every load test run in Gatling Enterprise."
+---
+
+A load test produces thousands of data points — response times, error rates, throughput, percentiles, per-request breakdowns. AI Run Summary reads all of it and gives you the one thing you actually need first: what happened, and whether it matters.
+
+## What it does
+
+After each run completes, AI Run Summary analyzes the full result set and generates a natural-language summary covering:
+
+- **Overall verdict** — did the run pass, degrade, or fail against expectations
+- **Key regressions or improvements** — which requests or groups changed, and by how much
+- **Probable causes** — patterns that point to a specific bottleneck (a slow endpoint, a saturated connection pool, a spike correlated with user ramp-up)
+- **Suggested next steps** — where to look first in the detailed report
+
+<Note>
+  AI Run Summary is available on Gatling Enterprise Edition.
+</Note>
+
+## Why it matters
+
+Reading a full report request-by-request works, but it doesn't scale — not across a team, and not across the dozens of runs a mature CI/CD pipeline produces every week. AI Run Summary turns "go read the dashboard" into "here's what changed and here's where to look," so a QA lead, a release manager, or an on-call engineer who wasn't the one who wrote the script can act on results immediately.
+
+## Where to find it
+
+Open any completed run's report page — the summary appears at the top, above the detailed metrics tabs (Requests, Users, Connections).
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="AI Run Comparison" href="/ai-for-analysis/ai-run-comparison">
+    Compare summaries across multiple runs to spot trends.
+  </Card>
+
+  <Card title="AI Trend Analysis" href="/ai-for-analysis/ai-trend-analysis">
+    Track how your application's performance evolves over time.
+  </Card>
+</CardGroup>

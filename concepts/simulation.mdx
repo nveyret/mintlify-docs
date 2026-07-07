@@ -1,0 +1,52 @@
+---
+title: "Simulation"
+description: "The main parts of a Gatling simulation: imports, scenarios, protocols, and setUp."
+---
+
+`Simulation` (a function, in JavaScript/TypeScript) is the parent class your tests must extend so Gatling can launch them.
+
+<Warning>
+  We recommend that your simulation's name does not start with `Test`. Some build tools, such as Maven Surefire, aggressively assume that all classes matching that naming pattern belong to them, and will try to launch them directly — breaking your Gatling run.
+</Warning>
+
+## Required imports
+
+```java
+// required for Gatling core structure DSL
+import io.gatling.javaapi.core.*;
+import static io.gatling.javaapi.core.CoreDsl.*;
+// required for Gatling HTTP DSL
+import io.gatling.javaapi.http.*;
+import static io.gatling.javaapi.http.HttpDsl.*;
+// can be omitted if you don't use jdbcFeeder
+import io.gatling.javaapi.jdbc.*;
+import static io.gatling.javaapi.jdbc.JdbcDsl.*;
+```
+
+<Note>
+  Don't let your IDE "optimize imports" on Gatling DSL files — it can silently remove imports Gatling relies on and break your simulation. Copy-paste the required imports as-is wherever you use the SDK. Any class outside these packages is considered private and subject to change without notice.
+</Note>
+
+## Structure
+
+Most parts of a test can be extracted into helper classes (or helper functions in JavaScript/TypeScript), so you can organize scenarios, protocols, headers, and injection profiles however suits your project.
+
+The one mandatory rule: your simulation must call `setUp` **exactly once**, to register its scenario(s) and protocol(s) with Gatling's engine.
+
+```java
+setUp(
+  scn.injectOpen(rampUsers(10).during(10))
+).protocols(httpProtocol);
+```
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Scenario" href="/concepts/scenario">
+    Learn how to define a virtual user's journey.
+  </Card>
+
+  <Card title="Injection" href="/concepts/injection">
+    Learn about open vs. closed workload models.
+  </Card>
+</CardGroup>

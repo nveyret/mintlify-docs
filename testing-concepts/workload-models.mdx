@@ -1,0 +1,58 @@
+---
+title: "Workload Models"
+description: "Understand the difference between open and closed workload models, and when to use each."
+---
+
+Every injection profile is built on one of two workload models: **open** or **closed**. Choosing the right one matters — it changes what your test is actually measuring.
+
+## Open workload model
+
+In an open model, new virtual users arrive at a rate you define, independent of how long previous users take to complete their journey. This mirrors how most public-facing web traffic actually behaves: users don't wait for other users to leave before showing up.
+
+```java
+scn.injectOpen(
+  rampUsers(500).during(600),
+  constantUsersPerSec(50).during(300)
+)
+```
+
+Use the open model when you're testing:
+
+- Public websites and APIs
+- Any system where arrival rate is driven externally (marketing traffic, mobile app usage, etc.)
+
+## Closed workload model
+
+In a closed model, you fix the number of **concurrent** users active at any time. As soon as one user finishes their journey, a new one takes their place — the total concurrency stays constant.
+
+```java
+scn.injectClosed(
+  constantConcurrentUsers(100).during(600)
+)
+```
+
+Use the closed model when you're testing:
+
+- Internal enterprise systems with a known, bounded user base (e.g. a call center application with exactly 200 seats)
+- Systems where concurrency, not arrival rate, is the real-world constraint
+
+## Which one should you use?
+
+The question to ask: **in production, does a new user's arrival depend on another user leaving?**
+
+- If no (most public web/API traffic) → **open model**
+- If yes (a fixed pool of internal users) → **closed model**
+
+Using the wrong model can produce misleading results — a closed model on a public-facing system will artificially throttle load exactly when your system starts struggling, masking the bottleneck you're trying to find.
+
+## Related
+
+<CardGroup cols={2}>
+  <Card title="Injection" href="/concepts/injection">
+    See the full set of injection helpers for both models.
+  </Card>
+
+  <Card title="Mean and standard deviation" href="/testing-concepts/mean-and-sd">
+    Understand the statistics behind your load test reports.
+  </Card>
+</CardGroup>

@@ -1,72 +1,556 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Gatling",
+  "description": "Gatling documentation — load testing, AI-assisted scripting, and performance intelligence.",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#E4141B",
+    "light": "#FF4B4B",
+    "dark": "#212529"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
+  "favicon": "/favicon.ico",
   "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
+    "light": "/logo/logo-light.svg",
+    "dark": "/logo/logo-dark.svg"
   },
   "navbar": {
     "links": [
       {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
+        "label": "Community",
+        "href": "https://community.gatling.io"
+      },
+      {
+        "label": "Gatling Enterprise",
+        "href": "https://cloud.gatling.io"
       }
     ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Try Gatling Enterprise",
+      "href": "https://docs.gatling.io/evaluate-enterprise/trial-plan/"
     }
   },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Get Started",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["index", "evaluate-enterprise/trial-plan"]
+          },
+          {
+            "group": "Test-as-code",
+            "pages": [
+              {
+                "group": "Java SDK",
+                "pages": [
+                  "tutorials/test-as-code/java-jvm/installation-guide",
+                  "tutorials/test-as-code/java-jvm/running-your-first-simulation",
+                  "tutorials/test-as-code/java-jvm/full-sdk-capabilities"
+                ]
+              },
+              {
+                "group": "JavaScript SDK",
+                "pages": [
+                  "tutorials/test-as-code/javascript/installation-guide",
+                  "tutorials/test-as-code/javascript/running-your-first-simulation",
+                  "tutorials/test-as-code/javascript/full-sdk-capabilities"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Low-code",
+            "pages": [
+              "tutorials/low-code/postman",
+              {
+                "group": "Browser session",
+                "pages": [
+                  "tutorials/low-code/browser/studio",
+                  "tutorials/low-code/browser/recorder"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "No-code",
+            "pages": ["tutorials/no-code/gui-builder"]
+          },
+          {
+            "group": "Help",
+            "pages": ["tutorials/faq"]
+          }
+        ]
+      },
+      {
+        "tab": "AI for Scripting",
+        "groups": [
+          {
+            "group": "AI for Scripting",
+            "pages": [
+              "ai-for-scripting/overview",
+              "ai-for-scripting/skills",
+              "ai-for-scripting/mcp-server"
+            ]
+          },
+          {
+            "group": "AI Assistant",
+            "pages": [
+              {
+                "group": "VS Code",
+                "pages": [
+                  "ai-for-scripting/assistant/vscode/overview",
+                  "ai-for-scripting/assistant/vscode/create-simulation",
+                  "ai-for-scripting/assistant/vscode/explain-code",
+                  "ai-for-scripting/assistant/vscode/refine-selection",
+                  "ai-for-scripting/assistant/vscode/contextual-chat"
+                ]
+              },
+              "ai-for-scripting/assistant/cursor",
+              "ai-for-scripting/assistant/windsurf",
+              "ai-for-scripting/assistant/antigravity"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "AI for Analysis",
+        "groups": [
+          {
+            "group": "AI for Analysis",
+            "pages": [
+              "ai-for-analysis/ai-run-summary",
+              "ai-for-analysis/ai-run-comparison",
+              "ai-for-analysis/ai-trend-analysis"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Use additional scripting options",
+            "pages": [
+              "guides/optimize-scripts/writing-realistic-tests",
+              "guides/optimize-scripts/postman",
+              "guides/optimize-scripts/debugging",
+              "guides/optimize-scripts/passing-parameters",
+              "guides/optimize-scripts/grouping-feeder",
+              "guides/optimize-scripts/generate-test-data",
+              "guides/optimize-scripts/aws-s3-bucket-feeders",
+              "guides/optimize-scripts/aws-secrets-manager"
+            ]
+          },
+          {
+            "group": "Test use cases and protocols",
+            "pages": [
+              "guides/use-cases/basic-auth",
+              "guides/use-cases/grpc",
+              "guides/use-cases/mqtt",
+              "guides/use-cases/websocket",
+              "guides/use-cases/kafka",
+              "guides/use-cases/docker-app",
+              "guides/use-cases/llm-api",
+              "guides/use-cases/sse-js",
+              "guides/use-cases/websocket-js",
+              "guides/use-cases/mqtt-js",
+              "guides/use-cases/grpc-js"
+            ]
+          },
+          {
+            "group": "Automate CI/CD and configurations",
+            "pages": [
+              "guides/ci-cd-automations/github-action-integration",
+              "guides/ci-cd-automations/gitlab-ci-integration",
+              "guides/ci-cd-automations/config-as-code"
+            ]
+          },
+          {
+            "group": "Visualize and understand test data",
+            "pages": ["guides/analysis/enterprise-reports"]
+          }
+        ]
+      },
+      {
+        "tab": "Integrations",
+        "groups": [
+          {
+            "group": "Build tools",
+            "pages": [
+              "integrations/build-tools/maven-plugin",
+              "integrations/build-tools/gradle-plugin",
+              "integrations/build-tools/sbt-plugin",
+              "integrations/build-tools/js-cli"
+            ]
+          },
+          {
+            "group": "CI/CD tools",
+            "pages": [
+              "integrations/ci-cd/github-actions",
+              "integrations/ci-cd/gitlab-ci",
+              "integrations/ci-cd/jenkins",
+              "integrations/ci-cd/azure-devops",
+              "integrations/ci-cd/teamcity",
+              "integrations/ci-cd/bamboo",
+              "integrations/ci-cd/other"
+            ]
+          },
+          {
+            "group": "Observability tools",
+            "pages": [
+              "integrations/observability-tools/datadog",
+              "integrations/observability-tools/dynatrace",
+              "integrations/observability-tools/influxdb",
+              "integrations/observability-tools/newrelic",
+              "integrations/observability-tools/otel"
+            ]
+          },
+          {
+            "group": "Test data",
+            "pages": ["integrations/postman"]
+          },
+          {
+            "group": "Notifications",
+            "pages": [
+              "integrations/notifications/slack",
+              "integrations/notifications/ms-teams"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Concepts",
+        "groups": [
+          {
+            "group": "Test-as-code concepts",
+            "pages": [
+              "concepts/assertions",
+              "concepts/checks",
+              "concepts/injection",
+              "concepts/scenario",
+              {
+                "group": "Session",
+                "pages": [
+                  "concepts/session/feeders",
+                  "concepts/session/el",
+                  "concepts/session/api",
+                  "concepts/session/functions",
+                  "concepts/session/validation"
+                ]
+              },
+              "concepts/simulation",
+              "concepts/timings",
+              "concepts/configuration",
+              "concepts/operations"
+            ]
+          },
+          {
+            "group": "Load testing concepts",
+            "pages": [
+              "testing-concepts/workload-models",
+              "testing-concepts/mean-and-sd"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Infrastructure and deployment",
+            "pages": [
+              {
+                "group": "Private locations",
+                "pages": [
+                  "reference/deploy/private-locations/introduction",
+                  "reference/deploy/private-locations/network",
+                  {
+                    "group": "AWS",
+                    "pages": [
+                      "reference/deploy/private-locations/aws/installation",
+                      "reference/deploy/private-locations/aws/configuration"
+                    ]
+                  },
+                  {
+                    "group": "Azure",
+                    "pages": [
+                      "reference/deploy/private-locations/azure/installation",
+                      "reference/deploy/private-locations/azure/configuration"
+                    ]
+                  },
+                  {
+                    "group": "GCP",
+                    "pages": [
+                      "reference/deploy/private-locations/gcp/installation",
+                      "reference/deploy/private-locations/gcp/configuration"
+                    ]
+                  },
+                  {
+                    "group": "Kubernetes",
+                    "pages": [
+                      "reference/deploy/private-locations/kubernetes/installation",
+                      "reference/deploy/private-locations/kubernetes/configuration"
+                    ]
+                  },
+                  {
+                    "group": "Dedicated machines",
+                    "pages": [
+                      "reference/deploy/private-locations/dedicated/installation",
+                      "reference/deploy/private-locations/dedicated/configuration"
+                    ]
+                  },
+                  "reference/deploy/private-locations/private-packages",
+                  "reference/deploy/private-locations/build-from-git"
+                ]
+              },
+              "reference/deploy/infrastructure-as-code",
+              "reference/deploy/dedicated-ips",
+              "reference/deploy/install-local"
+            ]
+          },
+          {
+            "group": "Test a protocol",
+            "pages": [
+              {
+                "group": "HTTP",
+                "pages": [
+                  "reference/script/http/protocol",
+                  "reference/script/http/request",
+                  "reference/script/http/checks",
+                  "reference/script/http/tls",
+                  "reference/script/http/helpers",
+                  "reference/script/http/recorder",
+                  "reference/script/http/polling"
+                ]
+              },
+              "reference/script/websocket",
+              "reference/script/sse",
+              "reference/script/jms",
+              {
+                "group": "MQTT",
+                "pages": [
+                  "reference/script/mqtt/setup",
+                  "reference/script/mqtt/protocol"
+                ]
+              },
+              {
+                "group": "gRPC",
+                "pages": [
+                  "reference/script/grpc/setup",
+                  "reference/script/grpc/protocol",
+                  "reference/script/grpc/methods",
+                  "reference/script/grpc/messages",
+                  "reference/script/grpc/checks"
+                ]
+              },
+              "reference/script/third-parties"
+            ]
+          },
+          {
+            "group": "Run tests on Gatling Enterprise Edition",
+            "pages": [
+              {
+                "group": "Manage sources",
+                "pages": [
+                  "reference/run-tests/sources/intro",
+                  "reference/run-tests/sources/package-conf",
+                  "reference/run-tests/sources/package-gen",
+                  "reference/run-tests/sources/git-repository",
+                  "reference/run-tests/sources/configuration-as-code"
+                ]
+              },
+              {
+                "group": "Create tests",
+                "pages": [
+                  "reference/run-tests/tests/intro",
+                  "reference/run-tests/tests/no-code",
+                  "reference/run-tests/tests/test-as-code",
+                  "reference/run-tests/tests/git-repository",
+                  "reference/run-tests/tests/override-injection-profile",
+                  "reference/run-tests/tests/optional-config",
+                  "reference/run-tests/tests/limits"
+                ]
+              },
+              {
+                "group": "Campaigns",
+                "pages": [
+                  "reference/run-tests/campaigns/overview",
+                  "reference/run-tests/campaigns/manage",
+                  "reference/run-tests/campaigns/scores"
+                ]
+              },
+              "reference/run-tests/credits"
+            ]
+          },
+          {
+            "group": "Gatling Enterprise Edition user guide",
+            "pages": [
+              "reference/user-guide/login",
+              "reference/user-guide/overview",
+              "reference/user-guide/home",
+              "reference/user-guide/profile",
+              "reference/user-guide/organization",
+              "reference/user-guide/teams"
+            ]
+          },
+          {
+            "group": "Administration",
+            "pages": [
+              "reference/administration/users",
+              "reference/administration/teams",
+              "reference/administration/api-tokens",
+              "reference/administration/organization-settings",
+              "reference/administration/invitations",
+              "reference/administration/billing",
+              "reference/administration/custom-sso"
+            ]
+          },
+          {
+            "group": "Reporting and analysis",
+            "pages": [
+              {
+                "group": "Reports",
+                "pages": [
+                  "reference/stats/reports/oss",
+                  "reference/stats/reports/cloud"
+                ]
+              },
+              {
+                "group": "Trends and comparison",
+                "pages": [
+                  "reference/stats/trends/introduction",
+                  "reference/stats/trends/run-trends",
+                  "reference/stats/trends/run-compare"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Public APIs",
+            "pages": ["reference/api"]
+          },
+          {
+            "group": "Glossary",
+            "pages": ["reference/glossary"]
+          }
+        ]
+      },
+      {
+        "tab": "Release Notes",
+        "groups": [
+          {
+            "group": "Gatling",
+            "pages": [
+              {
+                "group": "What's new in Gatling",
+                "pages": [
+                  "release-notes/gatling/whats-new/3.15",
+                  "release-notes/gatling/whats-new/3.14",
+                  "release-notes/gatling/whats-new/3.13",
+                  "release-notes/gatling/whats-new/3.12",
+                  "release-notes/gatling/whats-new/3.11",
+                  "release-notes/gatling/whats-new/3.10",
+                  "release-notes/gatling/whats-new/3.9",
+                  "release-notes/gatling/whats-new/3.8",
+                  "release-notes/gatling/whats-new/3.7",
+                  "release-notes/gatling/whats-new/3.6",
+                  "release-notes/gatling/whats-new/3.5",
+                  "release-notes/gatling/whats-new/3.4",
+                  "release-notes/gatling/whats-new/3.3",
+                  "release-notes/gatling/whats-new/3.2",
+                  "release-notes/gatling/whats-new/3.1",
+                  "release-notes/gatling/whats-new/3.0"
+                ]
+              },
+              {
+                "group": "Gatling upgrade guides",
+                "pages": [
+                  "release-notes/gatling/upgrading/3.14-to-3.15",
+                  "release-notes/gatling/upgrading/3.13-to-3.14",
+                  "release-notes/gatling/upgrading/3.12-to-3.13",
+                  "release-notes/gatling/upgrading/3.11-to-3.12",
+                  "release-notes/gatling/upgrading/3.10-to-3.11",
+                  "release-notes/gatling/upgrading/3.9-to-3.10",
+                  "release-notes/gatling/upgrading/3.8-to-3.9",
+                  "release-notes/gatling/upgrading/3.7-to-3.8",
+                  "release-notes/gatling/upgrading/3.6-to-3.7",
+                  "release-notes/gatling/upgrading/3.4-to-3.5",
+                  "release-notes/gatling/upgrading/3.3-to-3.4",
+                  "release-notes/gatling/upgrading/2.3-to-3.0",
+                  "release-notes/gatling/upgrading/migrate-gradle",
+                  "release-notes/gatling/upgrading/migrate-maven"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "Private Control Plane",
+            "pages": [
+              {
+                "group": "What's new in Control Plane",
+                "pages": [
+                  "release-notes/private-control-plane/whats-new/2026.11.5",
+                  "release-notes/private-control-plane/whats-new/2026.7.2",
+                  "release-notes/private-control-plane/whats-new/2026.4.0",
+                  "release-notes/private-control-plane/whats-new/2026.3.3",
+                  "release-notes/private-control-plane/whats-new/2025.51.2",
+                  "release-notes/private-control-plane/whats-new/2025.50.0",
+                  "release-notes/private-control-plane/whats-new/2025.49.1",
+                  "release-notes/private-control-plane/whats-new/2025.48.1",
+                  "release-notes/private-control-plane/whats-new/2025.44.0",
+                  "release-notes/private-control-plane/whats-new/2025.41.2",
+                  "release-notes/private-control-plane/whats-new/2025.40.2",
+                  "release-notes/private-control-plane/whats-new/2025.37.0",
+                  "release-notes/private-control-plane/whats-new/2025.36.1",
+                  "release-notes/private-control-plane/whats-new/2025.35.1",
+                  "release-notes/private-control-plane/whats-new/2025.33.2",
+                  "release-notes/private-control-plane/whats-new/2025.30.2",
+                  "release-notes/private-control-plane/whats-new/2025.20.6",
+                  "release-notes/private-control-plane/whats-new/2025.14.3",
+                  "release-notes/private-control-plane/whats-new/terraform-official-registry"
+                ]
+              },
+              {
+                "group": "Control Plane upgrade guides",
+                "pages": [
+                  "release-notes/private-control-plane/upgrading/to-2026.4.0",
+                  "release-notes/private-control-plane/upgrading/to-2025.37.0",
+                  "release-notes/private-control-plane/upgrading/to-2025.36.1",
+                  "release-notes/private-control-plane/upgrading/to-2025.20.6"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Project",
+        "groups": [
+          {
+            "group": "Project information",
+            "pages": [
+              "project/contributors",
+              "project/issue-tracking",
+              {
+                "group": "Licenses",
+                "pages": [
+                  "project/licenses/project-licenses",
+                  "project/licenses/highcharts",
+                  "project/licenses/enterprise-component"
+                ]
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   "footer": {
     "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
+      "twitter": "https://twitter.com/GatlingTool",
+      "github": "https://github.com/gatling"
     }
   }
 }
